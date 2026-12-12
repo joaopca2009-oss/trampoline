@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07152e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Trampolim Pro">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Trampolim Olímpico Pro</title>
+<style>
+:root{--navy:#07152e;--blue:#123c70;--cyan:#62e2ef;--gold:#ffd76b;--white:#f5f8ff;--muted:#a9bad3;--panel:#102747;--red:#fa6b73}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#245b91 0,#0a1c39 42%,#050d1c 100%);color:var(--white);font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom)}
+main{max-width:760px;margin:auto;padding:12px 0 30px}.top{display:flex;align-items:center;justify-content:space-between}.brand{font-weight:950;letter-spacing:1px;font-size:19px}.brand span{color:var(--gold)}.pill{font-size:11px;border:1px solid #6be4ed77;color:#9af4f5;padding:6px 10px;border-radius:20px}
+h1{font-size:clamp(29px,7vw,46px);line-height:1.02;margin:22px 0 8px;letter-spacing:-1.5px}.lead{color:var(--muted);margin:0 0 18px;font-size:14px}
+.card{background:linear-gradient(145deg,#173456eF,#0d203bF2);border:1px solid #8fc5e52a;border-radius:20px;padding:15px;margin:12px 0;box-shadow:0 12px 30px #0003}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.tab{background:#ffffff0b;border:1px solid #ffffff20;color:#dcecff;padding:11px 6px;border-radius:12px;font-weight:750}.tab.active{background:linear-gradient(135deg,#ffe28a,#f3ad45);color:#15213a;border:0}
+h2{font-size:17px;margin:0 0 12px}.row{display:flex;align-items:center;gap:10px}.row>*{flex:1}
+select{width:100%;background:#07172d;color:white;border:1px solid #ffffff30;border-radius:12px;padding:12px;font:inherit}
+.athlete{display:flex;align-items:center;gap:12px;background:#ffffff0a;padding:11px;border-radius:14px;margin:10px 0}.avatar{width:54px;height:54px;border-radius:15px;background:linear-gradient(145deg,#3b86a9,#1c3761);display:grid;place-items:center;font-size:29px}.athlete strong{display:block}.athlete small{color:var(--muted)}
+.btn{width:100%;border:0;border-radius:13px;padding:14px;font-weight:900;font-size:15px;background:linear-gradient(135deg,#ffe58b,#f4b64d);color:#17213a;margin-top:9px;box-shadow:0 4px 0 #a96d28}.btn:active{transform:translateY(2px);box-shadow:none}.btn.secondary{background:#1b4169;color:#e9f8ff;box-shadow:none;border:1px solid #8ad9e855}.btn:disabled{opacity:.4}
+#arena{height:275px;position:relative;overflow:hidden;border-radius:17px;background:linear-gradient(#69b7d1 0%,#b4e8e7 65%,#e9f3ed 65%);border:1px solid #ffffff55;perspective:600px}
+.arena-label{position:absolute;top:12px;left:0;right:0;text-align:center;color:#0b2949;font-weight:900;text-shadow:0 1px #fff8}
+.sun{position:absolute;right:10%;top:12%;width:39px;height:39px;border-radius:50%;background:#ffe58b;box-shadow:0 0 35px #fff6a6}
+.ring{position:absolute;left:50%;top:51%;width:220px;height:95px;transform:translate(-50%,-50%);border:2px solid #ffffff88;border-radius:50%;box-shadow:0 0 0 25px #ffffff12,0 0 0 50px #ffffff0b}
+.backwall{position:absolute;bottom:62px;left:0;right:0;height:7px;background:#4b6170}
+.tramp{position:absolute;bottom:43px;left:12%;width:76%;height:13px;background:linear-gradient(#ff797b,#c93f5b);border-radius:50%;box-shadow:0 8px 0 #273e59}
+.legs{position:absolute;bottom:12px;left:20%;width:60%;height:34px;border-left:5px solid #263d56;border-right:5px solid #263d56;transform:perspective(70px) rotateX(-10deg)}
+.gym{position:absolute;left:50%;bottom:54px;transform:translateX(-50%);font-size:58px;filter:drop-shadow(0 6px 2px #17314b66);transition:bottom .3s,transform .3s}
+#scoreboard{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}.metric{background:#06172c;border-radius:12px;text-align:center;padding:9px 3px}.metric small{display:block;color:#9db1cb;font-size:10px}.metric b{font-size:22px}
+.moves{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.move{background:#16375c;border:1px solid #70cfe044;border-radius:12px;padding:13px 8px;color:white;font-weight:800}.move:disabled{opacity:.35}
+.message{min-height:45px;color:#ffe7a0;font-weight:750;font-size:14px;padding:8px 2px}
+.progress{height:7px;background:#07172c;border-radius:8px;overflow:hidden}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#61e2ec,#ffdb78);transition:width .3s}
+.medals{display:flex;justify-content:space-around;text-align:center;padding:10px 0}.medals div{font-size:30px}.medals small{display:block;font-size:11px;color:var(--muted)}
+.table{width:100%;border-collapse:collapse;font-size:13px}.table td,.table th{text-align:left;padding:10px 5px;border-bottom:1px solid #ffffff16}.table th{color:#9db1cb;font-size:11px}
+.note{font-size:11px;color:#8fa4c0;line-height:1.5}.hide{display:none!important}.winner{text-align:center;padding:12px}.winner .cup{font-size:55px}
+@media(min-width:600px){.moves{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body><main>
+<div class="top"><div class="brand">OLYMPIC <span>TRAMPOLINE</span></div><div class="pill">★ PRO EDITION</div></div>
+<h1>O teu momento<br><span style="color:var(--gold)">olímpico.</span></h1>
+<p class="lead">Entra na competição, executa a tua série e luta pelo pódio.</p>
+<div class="tabs">
+<button class="tab active" data-tab="play">🤸 Competir</button>
+<button class="tab" data-tab="rank">🏆 Pódio</button>
+<button class="tab" data-tab="rules">📘 Como jogar</button>
+</div>
+
+<section id="play" class="view">
+<div class="card">
+<h2>Escolhe a competição</h2>
+<select id="mode"><option value="olympic">🏅 Jogos Olímpicos — Torneio</option><option value="quick">⚡ Série rápida</option><option value="final">🥇 Final olímpica</option></select>
+<div class="athlete"><div class="avatar" id="avatar">🤸</div><div><strong id="athleteName">Bryony Page</strong><small id="athleteInfo">🇬🇧 Grã-Bretanha · Feminino</small></div></div>
+<label for="athlete" style="font-size:12px;color:#afc4dc">Selecionar atleta</label>
+<select id="athlete">
+<option value="Bryony Page">Bryony Page 🇬🇧</option>
+<option value="Jessica Stevens">Jessica Stevens 🇺🇸</option>
+<option value="Zhu Xueying">Zhu Xueying 🇨🇳</option>
+<option value="Ivan Litvinovich">Ivan Litvinovich 🇧🇾</option>
+<option value="Dylan Schmidt">Dylan Schmidt 🇳🇿</option>
+<option value="Yana Lebedeva">Yana Lebedeva 🇷🇺</option>
+</select>
+<button class="btn" id="start">INICIAR COMPETIÇÃO</button>
+<p class="note">Atletas reais identificados pelos seus nomes e países. As classificações e resultados gerados são fictícios e pertencem ao jogo; não representam resultados oficiais.</p>
+</div>
+<div class="card">
+<h2>🏟️ Arena olímpica</h2>
+<div id="arena"><div class="sun"></div><div class="ring"></div><div class="arena-label" id="arenaLabel">AGUARDA O INÍCIO DA PROVA</div><div class="backwall"></div><div class="gym" id="gym">🤸</div><div class="tramp"></div><div class="legs"></div></div>
+<div id="scoreboard">
+<div class="metric"><small>PONTUAÇÃO</small><b id="score">0.00</b></div>
+<div class="metric"><small>SALTO</small><b id="jump">0/10</b></div>
+<div class="metric"><small>DIFICULDADE</small><b id="diff">—</b></div>
+</div>
+<div class="progress"><i id="progress"></i></div>
+<div class="message" id="message">Escolhe um atleta e inicia a competição.</div>
+<div class="moves">
+<button class="move" data-move="tuck" disabled>🌀 Grupado</button>
+<button class="move" data-move="pike" disabled>↗ Carpado</button>
+<button class="move" data-move="straight" disabled>⬆ Empranchado</button>
+<button class="move" data-move="twist" disabled>🔄 Pirueta</button>
+</div>
+</div>
+<div class="card hide" id="result">
+<div class="winner"><div class="cup" id="cup">🏅</div><h2 id="resultTitle">Prova concluída!</h2><p id="resultText"></p></div>
+<div class="medals"><div>🥇<small>Ouro</small></div><div>🥈<small>Prata</small></div><div>🥉<small>Bronze</small></div></div>
+<button class="btn" id="again">JOGAR NOVAMENTE</button>
+</div>
+</section>
+
+<section id="rank" class="view hide">
+<div class="card"><h2>🏆 Hall of Fame</h2><div class="medals"><div>🥇<small>1.º lugar</small></div><div>🥈<small>2.º lugar</small></div><div>🥉<small>3.º lugar</small></div></div><table class="table"><thead><tr><th>ATLETA</th><th>PAÍS</th><th>MODALIDADE</th></tr></thead><tbody>
+<tr><td>Ivan Litvinovich</td><td>🇧🇾</td><td>Masculina</td></tr><tr><td>Wang Zisai</td><td>🇨🇳</td><td>Masculina</td></tr><tr><td>Dylan Schmidt</td><td>🇳🇿</td><td>Masculina</td></tr><tr><td>Bryony Page</td><td>🇬🇧</td><td>Feminina</td></tr><tr><td>Zhu Xueying</td><td>🇨🇳</td><td>Feminina</td></tr></tbody></table><p class="note">Lista ilustrativa de atletas de trampolim. Não é uma classificação competitiva atual.</p></div>
+<div class="card"><h2>O teu recorde</h2><div class="metric"><small>MELHOR PONTUAÇÃO NESTE DISPOSITIVO</small><b id="best">0.00</b></div></div>
+</section>
+
+<section id="rules" class="view hide">
+<div class="card"><h2>📘 Como jogar</h2>
+<p><b>1.</b> Escolhe um ginasta e o tipo de competição.</p><p><b>2.</b> Carrega em iniciar.</p><p><b>3.</b> Em cada salto, escolhe uma das quatro técnicas.</p><p><b>4.</b> Completa os 10 saltos e tenta obter a melhor pontuação.</p>
+<p><b>Grupado:</b> dificuldade baixa e execução mais estável.</p><p><b>Carpado:</b> dificuldade intermédia.</p><p><b>Empranchado:</b> dificuldade baixa.</p><p><b>Pirueta:</b> dificuldade elevada e maior recompensa potencial.</p>
+<p class="note">Este é um jogo de fantasia. Não ensina a executar saltos reais; não tentes reproduzir movimentos de trampolim sem treino e supervisão qualificada.</p></div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const athleteData={
+'Bryony Page':['🇬🇧 Grã-Bretanha · Feminino','🤸'], 'Jessica Stevens':['🇺🇸 Estados Unidos · Feminino','🤸‍♀️'],
+'Zhu Xueying':['🇨🇳 China · Feminino','🤸‍♀️'],'Ivan Litvinovich':['🇧🇾 Bielorrússia · Masculino','🤸'],
+'Dylan Schmidt':['🇳🇿 Nova Zelândia · Masculino','🤸'],'Yana Lebedeva':['🇷🇺 Rússia · Feminino','🤸‍♀️']};
+$('athlete').addEventListener('change',()=>{let a=athleteData[$('athlete').value];$('athleteName').textContent=$('athlete').value;$('athleteInfo').textContent=a[0];$('avatar').textContent=a[1]});
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('hide',v.id!==b.dataset.tab))});
+const moves={tuck:{name:'Grupado',base:8.1,d:1.0,pose:'rotate(-24deg) scale(1.12)'},pike:{name:'Carpado',base:8.5,d:1.25,pose:'rotate(18deg) scale(1.1)'},straight:{name:'Empranchado',base:8.3,d:.95,pose:'rotate(0deg) scale(1.12)'},twist:{name:'Pirueta',base:9.0,d:1.55,pose:'rotate(720deg) scale(1.13)'}};
+let score=0,jumps=0,active=false,busy=false,best=Number(localStorage.getItem('trampBest')||0);
+$('best').textContent=best.toFixed(2);
+const moveButtons=[...document.querySelectorAll('.move')];
+function update(){ $('score').textContent=score.toFixed(2);$('jump').textContent=jumps+'/10';$('progress').style.width=(jumps*10)+'%';$('diff').textContent=jumps?((1+jumps*.04).toFixed(2)):'—';}
+function finish(){
+ active=false;moveButtons.forEach(b=>b.disabled=true);$('arenaLabel').textContent='FIM DA SÉRIE';$('result').classList.remove('hide');
+ let medal=score>=88?'🥇':score>=78?'🥈':score>=68?'🥉':'🏅';
+ $('cup').textContent=medal;$('resultTitle').textContent=score>=88?'CAMPEÃO OLÍMPICO!':score>=78?'NO PÓDIO!':'PROVA CONCLUÍDA!';
+ $('resultText').textContent=$('athlete').value+' terminou com '+score.toFixed(2)+' pontos. Resultado fictício do jogo.';
+ if(score>best){best=score;localStorage.setItem('trampBest',best);$('best').textContent=best.toFixed(2);}
+ $('message').textContent='Série completa! Consulta o resultado acima.';
+}
+$('start').onclick=()=>{score=0;jumps=0;active=true;busy=false;$('result').classList.add('hide');$('arenaLabel').textContent='COMPETIÇÃO EM CURSO';$('message').textContent='Escolhe a técnica para o teu primeiro salto.';$('start').disabled=true;moveButtons.forEach(b=>b.disabled=false);update()};
+$('again').onclick=()=>{$('start').disabled=false;$('start').click();window.scrollTo({top:0,behavior:'smooth'})};
+moveButtons.forEach(btn=>btn.onclick=()=>{
+ if(!active||busy)return;busy=true;let m=moves[btn.dataset.move],r=Math.random(),execution=r>.16?(.88+Math.random()*.12):(.57+Math.random()*.22);
+ let points=Math.max(0,(m.base*m.d*execution)-(m.d>1.5&&r<.4?1.2:0));
+ $('arenaLabel').textContent=m.name.toUpperCase()+' · EM EXECUÇÃO';$('gym').style.bottom='157px';$('gym').style.transform='translateX(-50%) '+m.pose;
+ setTimeout(()=>{$('gym').style.bottom='54px';$('gym').style.transform='translateX(-50%)';score+=points;jumps++;update();$('message').textContent=m.name+': +'+points.toFixed(2)+' pontos'+(execution<.8?' · pequena falha de execução.':' · boa execução!');busy=false;if(jumps>=10)finish();else $('arenaLabel').textContent='SALTO '+(jumps+1)+' DE 10';},750);
+});
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>

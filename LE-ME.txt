@@ -1,0 +1,6 @@
+TRAMPOLIM OLÍMPICO PRO
+
+Para jogar imediatamente: abre index.html num navegador.
+Para instalar como aplicação no iPhone/Android: publica todos os ficheiros desta pasta num alojamento HTTPS, abre o endereço no Safari/Chrome e escolhe Adicionar ao ecrã principal / Instalar aplicação.
+
+O jogo funciona offline depois da primeira abertura num endereço HTTPS compatível. Não é uma aplicação oficial do Comité Olímpico nem da App Store. Os resultados gerados são fictícios.
